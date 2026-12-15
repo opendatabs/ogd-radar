@@ -1,4 +1,7 @@
 {
+    "navigation": {
+        "app": "OGD-Radar"
+    },
     "app": {
         "title": "OGD-Radar"
     }

@@ -64,9 +64,12 @@ defineProps<{
                     </dd>
 
                     <dt class="text-muted font-medium">Beschreibung</dt>
-                    <dd class="min-w-0 whitespace-pre-wrap break-words">
-                        {{ dataset.description || "—" }}
-                    </dd>
+                    <dd
+                        v-if="dataset.description"
+                        class="min-w-0 break-words [&_a]:text-primary [&_a]:hover:underline"
+                        v-html="dataset.description"
+                    />
+                    <dd v-else class="min-w-0 break-words">—</dd>
 
                     <dt class="text-muted font-medium">Departement</dt>
                     <dd class="min-w-0 break-words">
