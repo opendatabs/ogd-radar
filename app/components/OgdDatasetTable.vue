@@ -36,7 +36,7 @@ const columns = [
 ];
 
 const rows = computed(() => [
-    { label: "Bezeichnung", value: props.dataset.label || "—" },
+    { label: "Titel", value: props.dataset.label || "—" },
     { label: "Beschreibung", value: description.value },
     { label: "Link", value: props.dataset.odsDataportalLink },
     {
