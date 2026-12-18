@@ -1,7 +1,7 @@
 import type { OgdDataset, OgdDatasetsResponse } from "#shared/types/ogdDataset";
 
-export const NO_ORGANIZATION = "Ohne publizierende Organisation";
-export const NO_PUBLISHER = "Ohne Herausgeber";
+export const NO_ORGANIZATION = "(Ohne publizierende Organisation)";
+export const NO_PUBLISHER = "(Ohne Herausgeber)";
 
 export function organizationOf(dataset: OgdDataset): string {
     return dataset.publishingOrganization || NO_ORGANIZATION;

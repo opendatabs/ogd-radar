@@ -5,7 +5,7 @@ data catalog ([Dataspot](https://datenkatalog.bs.ch)).
 
 A toggle switches between two lists; search and filters are kept when switching:
 
-1. **In Erarbeitung** (default) — datasets with public state `DRAFT`
+1. **Nicht publiziert** (default) — datasets with public state `DRAFT`
 2. **Publiziert** — datasets with public state `PUBLIC`
 
 Datasets are grouped by publishing organization (`publishingOrganization`, "Publizierende Organisation")

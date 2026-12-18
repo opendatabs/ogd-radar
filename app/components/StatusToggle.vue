@@ -8,7 +8,7 @@ defineProps<{
 }>();
 
 const OPTIONS: { value: OgdStatus; label: string }[] = [
-    { value: "draft", label: "In Erarbeitung" },
+    { value: "draft", label: "Nicht publiziert" },
     { value: "published", label: "Publiziert" },
 ];
 
