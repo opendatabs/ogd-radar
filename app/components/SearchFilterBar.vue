@@ -81,7 +81,6 @@ function clearSearch() {
                         label="Herausgeber"
                         placeholder="Alle Herausgeber"
                         :options="publisherOptions"
-                        :disabled="!organization"
                     />
                 </div>
             </div>
