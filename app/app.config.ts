@@ -2,8 +2,8 @@ export default defineAppConfig({
     dashboard: {
         showNavBar: false,
         logoHref: "https://www.bs.ch",
-        aboutLink: "https://data.bs.ch",
-        aboutLabel: "Datenportal",
+        aboutLink: "https://www.bs.ch/daten/databs/dcc",
+        aboutLabel: "Über uns",
         footer: {
             contactLinks: [
                 {
