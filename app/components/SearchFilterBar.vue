@@ -14,6 +14,11 @@ defineProps<{
     counts: Record<OgdStatus, number>;
 }>();
 
+const ORGANIZATION_HELP =
+    "Die publizierende Organisation ist das Departement, dem die Dienststelle oder Abteilung angehört.";
+const PUBLISHER_HELP =
+    "Der Herausgeber ist die Dienststelle oder Abteilung, die das Recht hat, ein Datenprodukt zu veröffentlichen.";
+
 const draft = ref(query.value);
 
 watch(query, (value) => {
@@ -68,20 +73,39 @@ function clearSearch() {
                 </form>
 
                 <div class="filter-grid mt-20">
-                    <Dropdown
-                        id="filter-organization"
-                        v-model="organization"
-                        label="Publizierende Organisation"
-                        placeholder="Alle Organisationen"
-                        :options="organizationOptions"
-                    />
-                    <Dropdown
-                        id="filter-publisher"
-                        v-model="publisher"
-                        label="Herausgeber"
-                        placeholder="Alle Herausgeber"
-                        :options="publisherOptions"
-                    />
+                    <div class="filter-field">
+                        <div class="label filter-field__label">
+                            <label for="filter-organization">
+                                Publizierende Organisation
+                            </label>
+                            <InfoTooltip
+                                label="Erklärung: Publizierende Organisation"
+                                :text="ORGANIZATION_HELP"
+                            />
+                        </div>
+                        <Dropdown
+                            id="filter-organization"
+                            v-model="organization"
+                            placeholder="Alle Organisationen"
+                            :options="organizationOptions"
+                        />
+                    </div>
+                    <div class="filter-field">
+                        <div class="label filter-field__label">
+                            <label for="filter-publisher">Herausgeber</label>
+                            <InfoTooltip
+                                align="end"
+                                label="Erklärung: Herausgeber"
+                                :text="PUBLISHER_HELP"
+                            />
+                        </div>
+                        <Dropdown
+                            id="filter-publisher"
+                            v-model="publisher"
+                            placeholder="Alle Herausgeber"
+                            :options="publisherOptions"
+                        />
+                    </div>
                 </div>
             </div>
         </div>
@@ -156,6 +180,11 @@ function clearSearch() {
 .search-submit {
     flex: 0 0 auto;
     border-radius: 9999px !important;
+}
+
+/* Positioning context for the tooltip panel (spans the full field width). */
+.filter-field__label {
+    position: relative;
 }
 
 .filter-grid {
