@@ -176,8 +176,12 @@ watch(orgGroups, async () => {
             OGD-Radar
         </h1>
         <p class="lead mt-30 hyphens-auto lg:hyphens-none text-pretty">
-            Übersicht der OGD-Datensätze im Datenkatalog: Datensätze in
-            Erarbeitung und bereits publizierte Datensätze.
+            Hier finden Sie eine Übersicht über (noch) nicht publizierte und
+            publizierte Open Government Data (OGD) des Kantons Basel-Stadt.
+            Nicht publizierte Datensätze können sich in unterschiedlichen
+            Bearbeitungsständen befinden. Sie werden erst publiziert, wenn
+            uns eine unterzeichnete Einverständniserklärung des Herausgebers
+            vorliegt.
         </p>
 
         <SearchFilterBar
