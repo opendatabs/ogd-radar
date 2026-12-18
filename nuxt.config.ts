@@ -1,5 +1,11 @@
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+    extends: [join(__dirname, "node_modules/bs-dashboard-base")],
     compatibilityDate: "2024-11-01",
     devtools: { enabled: true },
     app: {
@@ -18,34 +24,8 @@ export default defineNuxtConfig({
             ],
         },
     },
-    ui: {
-        colorMode: false,
-    },
-    modules: ["@nuxt/ui", "@nuxtjs/i18n", "@dcc-bs/common-ui.bs.js"],
     typescript: {
         typeCheck: false,
         strict: true,
-    },
-    css: ["~/assets/css/main.css"],
-    fonts: {
-        providers: {
-            bunny: false,
-        },
-    },
-    i18n: {
-        locales: [{ code: "de", name: "Deutsch", file: "de.json" }],
-        defaultLocale: "de",
-        strategy: "no_prefix",
-        detectBrowserLanguage: false,
-    },
-    runtimeConfig: {
-        public: {
-            commonUi: {
-                disableDisclaimer: true,
-                disableChangelog: true,
-                disableOnboarding: true,
-                disableSystemStatus: true,
-            },
-        },
     },
 });

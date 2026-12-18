@@ -1,7 +1,9 @@
 import { consola } from "consola";
-import { DEFAULT_INTERN_COLLECTION_UUID } from "#shared/dataspot";
 import type { OgdDataset, OgdDatasetsResponse } from "#shared/types/ogdDataset";
-import { OGD_DATASETS_QUERY } from "~~/server/utils/dataspotQueries";
+import {
+    getInternCollectionUuid,
+    OGD_DATASETS_QUERY,
+} from "~~/server/utils/dataspotQueries";
 import { executeQuery } from "~~/server/utils/dataspotQuery";
 import {
     mapOgdDatasetRow,
@@ -9,12 +11,8 @@ import {
 } from "~~/server/utils/ogdDatasetMapper";
 
 export default defineEventHandler(async (): Promise<OgdDatasetsResponse> => {
-    const internCollectionUuid =
-        process.env.DATASPOT_INTERN_COLLECTION_UUID?.trim() ||
-        DEFAULT_INTERN_COLLECTION_UUID;
-
     const rows = await executeQuery(OGD_DATASETS_QUERY, {
-        intern_collection_uuid: internCollectionUuid,
+        intern_collection_uuid: getInternCollectionUuid(),
     });
 
     const draft: OgdDataset[] = [];

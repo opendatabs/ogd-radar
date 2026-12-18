@@ -15,9 +15,15 @@ useHead({
 </script>
 
 <template>
-    <UApp>
-        <NuxtLayout>
-            <NuxtPage />
-        </NuxtLayout>
-    </UApp>
+    <NuxtLoadingIndicator />
+    <NuxtLayout>
+        <NuxtPage />
+    </NuxtLayout>
 </template>
+
+<style>
+html,
+body {
+    background-color: #fff;
+}
+</style>

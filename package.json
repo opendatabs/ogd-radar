@@ -16,17 +16,11 @@
         "check": "biome check --write"
     },
     "dependencies": {
-        "@dcc-bs/common-ui.bs.js": "^2.2.5",
-        "@iconify-json/lucide": "^1.2.159",
-        "@nuxt/ui": "^4.13.1",
-        "@nuxtjs/i18n": "^10.6.0",
+        "bs-dashboard-base": "github:StataBS/bs-dashboard-base#main",
         "consola": "^3.4.2",
-        "motion-v": "^2.14.0",
         "nuxt": "^4.7.0",
-        "tailwindcss": "^4.3.5",
         "vue": "^3.5.46",
-        "vue-router": "^5.5.1",
-        "zod": "^4.6.7"
+        "vue-router": "^5.5.1"
     },
     "devDependencies": {
         "@biomejs/biome": "2.5.15",

@@ -3,10 +3,15 @@
 Internal web page that lists Open Government Data (OGD) datasets from the Basel-Stadt
 data catalog ([Dataspot](https://datenkatalog.bs.ch)).
 
-It shows two lists:
+A toggle switches between two lists; search and filters are kept when switching:
 
-1. **In Erarbeitung** — datasets with public state `DRAFT`
+1. **In Erarbeitung** (default) — datasets with public state `DRAFT`
 2. **Publiziert** — datasets with public state `PUBLIC`
+
+Datasets are grouped by publishing organization (`publishingOrganization`, "Publizierende Organisation")
+and publisher (`publisher`, "Herausgeber") and can be searched by title, organization and publisher.
+Descriptions are not part of the list; each one is loaded via
+`/api/ogd-datasets/<id>/description` when its dataset table becomes visible.
 
 Datasets under the collection *OGD-Datensätze aus Huwise (intern)* (including nested
 collections) are excluded. The website UI is German; code and documentation are English.
@@ -15,7 +20,7 @@ Production URL (internal nginx): `https://dcc.pvpinternal.bs.ch/ogd-radar`
 
 ## Stack
 
-- [Nuxt 4](https://nuxt.com) with [Nuxt UI](https://ui.nuxt.com) and [`@dcc-bs/common-ui.bs.js`](https://github.com/DCC-BS/common-ui.bs.js)
+- [Nuxt 4](https://nuxt.com) extending the [`bs-dashboard-base`](https://github.com/StataBS/bs-dashboard-base) layer (Kanton Basel-Stadt design system), same look and feel as the Verzeichnis der Verfahren mit Personendaten
 - [Bun](https://bun.sh) as package manager, [Biome](https://biomejs.dev) for linting and formatting
 - No separate backend: Nitro server routes call the Dataspot Query API directly, so credentials stay on the server
 
@@ -79,4 +84,10 @@ The app is then available at <http://localhost:8035/ogd-radar/>.
 - Dataspot SQL: `server/utils/dataspotQueries.ts`
 - Dataspot base URL and database: `shared/dataspot.ts`
 - Row mapping / quote stripping: `server/utils/ogdDatasetMapper.ts`
-- German UI lists: `app/pages/index.vue`, `app/components/OgdDatasetList.vue`
+- Page layout, grouping and sticky headings: `app/pages/index.vue`
+- Data loading and sorting: `app/composables/useOgdDatasets.ts`
+- Search, filters, status and URL parameters (`q`, `org`, `pub`, `status`): `app/composables/useOgdDatasetFilter.ts`
+- On-demand description loading: `app/composables/useOgdDatasetDescription.ts`, `server/api/ogd-datasets/[id]/description.get.ts`
+- Search band and status toggle: `app/components/SearchFilterBar.vue`, `app/components/StatusToggle.vue`
+- Dataset details: `app/components/OgdDatasetAccordion.vue`, `app/components/OgdDatasetTable.vue`
+- Header/footer links: `app/app.config.ts`; footer without feedback button: `app/components/SiteFooter.vue`

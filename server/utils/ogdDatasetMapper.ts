@@ -58,13 +58,16 @@ export function mapOgdDatasetRow(row: QueryRow): OgdDataset | null {
     return {
         id,
         label: asString(row.label).trim(),
-        description: asString(row.description).trim(),
         publicState,
         odsDataportalLink: normalizeLink(row.ods_dataportal_link),
         publishingOrganization:
             stripQuotes(asString(row.publishing_organization)) ?? "",
         publisher: stripQuotes(asString(row.publisher)) ?? "",
     };
+}
+
+export function mapOgdDatasetDescriptionRow(row: QueryRow): string {
+    return asString(row.description).trim();
 }
 
 export function sortByLabel(datasets: OgdDataset[]): OgdDataset[] {

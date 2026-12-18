@@ -3,7 +3,6 @@ export type OgdPublicState = "DRAFT" | "PUBLIC";
 export interface OgdDataset {
     id: string;
     label: string;
-    description: string;
     publicState: OgdPublicState;
     odsDataportalLink: string | null;
     publishingOrganization: string;
@@ -13,4 +12,8 @@ export interface OgdDataset {
 export interface OgdDatasetsResponse {
     draft: OgdDataset[];
     published: OgdDataset[];
+}
+
+export interface OgdDatasetDescriptionResponse {
+    description: string;
 }
