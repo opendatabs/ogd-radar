@@ -57,7 +57,7 @@ export function mapOgdDatasetRow(row: QueryRow): OgdDataset | null {
 
     return {
         id,
-        label: asString(row.label).trim(),
+        label: asString(row.label).replace(/ \(OGD\)/g, "").trim(),
         publicState,
         odsDataportalLink: normalizeLink(row.ods_dataportal_link),
         publishingOrganization:
