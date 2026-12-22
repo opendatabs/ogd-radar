@@ -179,7 +179,7 @@ function clearSearch() {
 
 .search-submit {
     flex: 0 0 auto;
-    border-radius: 9999px !important;
+    border-radius: 9999px;
 }
 
 /* Positioning context for the tooltip panel (spans the full field width). */

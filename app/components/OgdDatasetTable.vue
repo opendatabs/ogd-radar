@@ -127,28 +127,28 @@ const rows = computed(() => [
 .dataset-table :deep(.table tr),
 .dataset-table :deep(.table th),
 .dataset-table :deep(.table td) {
-    border: 0 !important;
+    border: 0;
 }
 
 @media (max-width: 767px) {
     /* The DS pseudo-label is unused here (the label is its own column). */
     .dataset-table :deep(.table.has-mobile-style td[data-head-label])::before {
-        content: none !important;
-        display: none !important;
+        content: none;
+        display: none;
     }
 
     .dataset-table :deep(.table.has-mobile-style td.table__col--label) {
-        width: 100% !important;
-        padding: 0 0 2px !important;
+        width: 100%;
+        padding: 0 0 2px;
     }
 
     .dataset-table :deep(.table.has-mobile-style td.table__col--value) {
-        padding: 0 0 18px !important;
+        padding: 0 0 18px;
     }
 
     .dataset-table
         :deep(.table.has-mobile-style tbody tr:last-child td.table__col--value) {
-        padding-bottom: 0 !important;
+        padding-bottom: 0;
     }
 }
 </style>
