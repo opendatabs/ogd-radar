@@ -30,29 +30,23 @@ const OGD_DATASET_FILTER = `
  * OGD radar listing: DRAFT + PUBLIC stereotype OGD datasets, excluding the
  * intern collection and all nested descendant collections. Descriptions are
  * loaded separately per dataset (OGD_DATASET_DESCRIPTION_QUERY).
+ * Custom properties are looked up per dataset; aggregating the whole
+ * customproperties_view and joining it is ~100x slower.
  * `{intern_collection_uuid}` is substituted by executeQuery() after UUID validation.
  */
 export const OGD_DATASETS_QUERY = `
-WITH RECURSIVE ${INTERN_TREE_CTE},
-ogd_props AS (
-  SELECT
-    cp.resource_id,
-    MAX(CASE WHEN cp.name = 'odsDataportalLink' THEN cp.value END) AS ods_dataportal_link,
-    MAX(CASE WHEN cp.name = 'publishingOrganization' THEN cp.value END) AS publishing_organization,
-    MAX(CASE WHEN cp.name = 'publisher' THEN cp.value END) AS publisher
-  FROM customproperties_view cp
-  WHERE cp.name IN ('odsDataportalLink', 'publishingOrganization', 'publisher')
-  GROUP BY cp.resource_id
-)
+WITH RECURSIVE ${INTERN_TREE_CTE}
 SELECT
   d.id,
   d.label,
   d.public_state,
-  props.ods_dataportal_link,
-  props.publishing_organization,
-  props.publisher
+  (SELECT MAX(cp.value) FROM customproperties_view cp
+   WHERE cp.resource_id = d.id AND cp.name = 'odsDataportalLink') AS ods_dataportal_link,
+  (SELECT MAX(cp.value) FROM customproperties_view cp
+   WHERE cp.resource_id = d.id AND cp.name = 'publishingOrganization') AS publishing_organization,
+  (SELECT MAX(cp.value) FROM customproperties_view cp
+   WHERE cp.resource_id = d.id AND cp.name = 'publisher') AS publisher
 FROM dataset_view d
-LEFT JOIN ogd_props props ON props.resource_id = d.id
 WHERE ${OGD_DATASET_FILTER}
 `;
 
